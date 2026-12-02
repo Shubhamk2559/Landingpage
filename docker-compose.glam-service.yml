@@ -1,0 +1,20 @@
+# Add under services: in ~/Filestorebot/docker-compose.yml (same build folder as the first landing page)
+  landing-glam:
+    build: ./landing-src/landing
+    container_name: glam-landing
+    restart: unless-stopped
+    environment:
+      THEME: "glam"
+      ADMIN_PASSWORD: "${GLAM_ADMIN_PASSWORD}"
+    expose:
+      - "3000"
+    volumes:
+      - glam-data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# Add under the bottom volumes: section:
+#   glam-data:
